@@ -88,6 +88,7 @@ export interface Settings {
 	transport?: TransportSetting; // default: "auto"
 	steeringMode?: "all" | "one-at-a-time";
 	followUpMode?: "all" | "one-at-a-time";
+	toolExecution?: "sequential" | "parallel";
 	theme?: string;
 	compaction?: CompactionSettings;
 	branchSummary?: BranchSummarySettings;
@@ -717,6 +718,16 @@ export class SettingsManager {
 	setFollowUpMode(mode: "all" | "one-at-a-time"): void {
 		this.globalSettings.followUpMode = mode;
 		this.markModified("followUpMode");
+		this.save();
+	}
+
+	getToolExecutionMode(): "sequential" | "parallel" {
+		return this.settings.toolExecution || "parallel";
+	}
+
+	setToolExecutionMode(mode: "sequential" | "parallel"): void {
+		this.globalSettings.toolExecution = mode;
+		this.markModified("toolExecution");
 		this.save();
 	}
 

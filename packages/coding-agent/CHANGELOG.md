@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added `toolExecution` setting (`"sequential"` or `"parallel"`) to `settings.json` for controlling whether tool calls within a single turn execute sequentially or concurrently. Defaults to `"parallel"`.
+
 ## [0.80.7] - 2026-07-14
 
 ### Breaking Changes
